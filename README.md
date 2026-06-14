@@ -10,9 +10,11 @@
 Open source. No hosted backend required. Ships under the `hypothetical-money-machine`
 org. `ccdispatch` / `claude-dispatch` are legacy names for the same tool.
 
-> **Status: pre-implementation.** This repo currently holds the protocol spec,
-> adapter specs, and architecture. Code lands next (single Go binary). The spec is
-> stable enough to build against.
+> **Status: Phase 0 complete.** The frozen protocol core (`internal/protocol`),
+> the four adapter seams, and the runner that owns the one invariant are built and
+> tested (`go test -race ./...` green), proven end-to-end with a null harness —
+> including SIGKILL recovery. Real remotes, harnesses, and git sync land in
+> Phase 1. See `planning/00-architecture.md` for the shape.
 
 ## The one invariant
 
