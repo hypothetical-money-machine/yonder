@@ -260,7 +260,7 @@ a guess (spec 00 §3 rules).
 [remotes.winbox]            # the proven one: generalized single host → registry entry
 kind        = "ssh"
 os          = "windows"
-host        = "10.211.55.5"
+host        = "winbox.lan"
 user        = "builder"
 shell       = "pwsh"
 job_root    = 'C:\jobs'
