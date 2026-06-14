@@ -1,0 +1,40 @@
+# Yonder — public code + spec repo.
+# Guards OS/editor cruft and, given the project's domain (SSH keys, PATs, secrets),
+# pre-empts ever committing a real credential.
+
+# Go build output
+/yonder
+/dist/
+*.exe
+*.test
+*.out
+coverage.*
+vendor/
+
+# macOS
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Backups / scratch
+*.bak
+*.tmp
+*.orig
+
+# Secrets — never commit, even though this repo is docs-only today
+.env
+.env.*
+*.pem
+*.key
+*.p12
+id_rsa*
+id_ed25519*
+*.local
