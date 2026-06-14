@@ -1,7 +1,6 @@
 package harness
 
 import (
-	"encoding/json"
 	"os/exec"
 
 	"github.com/hypothetical-money-machine/yonder/internal/protocol"
@@ -54,18 +53,6 @@ func (claudeHarness) Command(spec protocol.JobSpec, workdir, jobDir string) (arg
 func (claudeHarness) Normalize(raw []byte) [][]byte { return [][]byte{raw} }
 
 // DetectTerminal recognizes claude's stream-json `result` event as the native
-// terminal. The result's is_error flag (and subtype) is the mechanical verdict;
-// the runner still records the real process exit code (spec 00 §4.3).
-func (claudeHarness) DetectTerminal(event []byte) (string, bool) {
-	var r struct {
-		Type    string `json:"type"`
-		IsError bool   `json:"is_error"`
-	}
-	if json.Unmarshal(event, &r) != nil || r.Type != "result" {
-		return "", false
-	}
-	if r.IsError {
-		return protocol.StatusFailure, true
-	}
-	return protocol.StatusSuccess, true
-}
+// terminal (shared with cursor-agent — see resultTerminal). The runner still
+// records the real process exit code (spec 00 §4.3).
+func (claudeHarness) DetectTerminal(event []byte) (string, bool) { return resultTerminal(event) }
